@@ -1,0 +1,51 @@
+Explanations
+==========
+
+(e) Strategy Pattern
+--------------------
+
+Strategy Pattern is employed in the modeling and testing of search criteria.
+The Criterion class has several strategies for checking whether a line of text
+meets a condition. Every Criterion has two independent modes of configuration:
+
+- Inclusion vs. Exclusion: determined by the 'include' flag (+ or -). An inclusion
+  strategy means lines matching should be indicated; an exclusion strategy means
+lines matching is to be excluded.
+- Regex vs. Plain Text: determined by the 'regex' flag (r or t). Regex criteria use
+  java.util.regex.Pattern to perform advanced pattern matching, while plain text
+  criteria simply check if the substring is a substring of the line.
+
+One interface for this feature is given by the matches() method. At run time,
+TextSearchTool doesn't need to know what any given criterion does — it just calls
+nc.matches(line). The actual algorithm is dynamically selected based on the
+strategy stored in that Criterion.
+
+This is a good use of the Strategy Pattern since it allows new matching behaviours
+to be added later without changing the overall logic of the program. For example,
+whole-word-only matching or case-insensitive matching could be offered
+as new strategies. Polymorphism is realized via delegation, wherein matches() method calls various behaviors depending on the chosen strategy, offering flexibility and extensibility.
+
+(f) Composite Pattern
+---------------------
+
+Composite Pattern is applied in file and directory modeling via the FileNode class. A FileNode can represent:
+
+- A leaf (a file), with content but no children.
+- A composite (a directory), with no data but containing a list of child FileNode
+  objects.
+
+The fact that both files and directories are dealt with by the same class means that everything
+else in the program can deal with them as if they were the same. For example:
+
+- In the printCount() method, the program checks to see if a node is a directory or a file.
+If it is a directory, it adds its children' result recursively; if it is a file, it simply counts the matching lines.
+- Both files and directories can be printed in tree-like fashion by recursion in printShow() method, without special outside logic of FileNode.
+
+This is a real-world application of the Composite Pattern as it reflects a common scenario in practice
+hierarchical structure (the filesystem) recursively, and it makes operations
+be applied uniformly whether the object is a single file (leaf) or a container containing
+many files (composite).
+
+The implementation uses actual polymorphism: both node types are subclasses of FileNode,
+and operations like printCount() and printShow() traverse them without the need
+for separate container classes. This keeps the design clean, versatile, and easy to maintain.
